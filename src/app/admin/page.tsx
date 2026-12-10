@@ -15,9 +15,12 @@ import {
   AlertTriangle,
   CheckCircle2,
   ExternalLink,
-  LayoutGrid
+  LayoutGrid,
+  Briefcase
 } from 'lucide-react';
 import { MubyLogo } from '@/components/brand/MubyLogo';
+import { CrmComercialModule } from '@/components/admin/CrmComercialModule';
+import { CrmActivityRow, CrmClientRow, CrmOpportunityRow } from '@/lib/crm';
 import {
   DESIGN_REFERENCE_CATEGORIES,
   DesignReference,
@@ -91,7 +94,9 @@ const LEAD_STATUSES: LeadStatus[] = ['New', 'Contacted', 'In Progress', 'Won', '
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<'leads' | 'portfolio' | 'references' | 'blog' | 'settings'>('leads');
+  const [activeTab, setActiveTab] = useState<
+    'leads' | 'crm' | 'portfolio' | 'references' | 'blog' | 'settings'
+  >('leads');
   const [loading, setLoading] = useState(true);
   const [supabaseConfigured, setSupabaseConfigured] = useState(false);
   const [integrationStatus, setIntegrationStatus] = useState({
@@ -101,9 +106,13 @@ export default function AdminDashboardPage() {
     hasAdminAuth: false,
   });
 
-  // Leads state
+  // Leads & CRM state
   const [leads, setLeads] = useState<LeadRow[]>([]);
   const [leadNotes, setLeadNotes] = useState<LeadNoteRow[]>([]);
+  const [crmReady, setCrmReady] = useState(false);
+  const [crmClients, setCrmClients] = useState<CrmClientRow[]>([]);
+  const [crmOpportunities, setCrmOpportunities] = useState<CrmOpportunityRow[]>([]);
+  const [crmActivities, setCrmActivities] = useState<CrmActivityRow[]>([]);
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [sourceFilter, setSourceFilter] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
@@ -152,18 +161,20 @@ export default function AdminDashboardPage() {
 
   const fetchAllAdminData = useCallback(async () => {
     try {
-      const [leadsRes, contentRes] = await Promise.all([
+      const [leadsRes, contentRes, crmRes] = await Promise.all([
         fetch('/api/admin/leads', { cache: 'no-store' }),
         fetch('/api/admin/content', { cache: 'no-store' }),
+        fetch('/api/admin/crm', { cache: 'no-store' }),
       ]);
 
-      if (leadsRes.status === 401 || contentRes.status === 401) {
+      if (leadsRes.status === 401 || contentRes.status === 401 || crmRes.status === 401) {
         router.push('/admin/login');
         return;
       }
 
       const leadsData = await leadsRes.json();
       const contentData = await contentRes.json();
+      const crmData = await crmRes.json();
 
       setSupabaseConfigured(Boolean(leadsData.supabaseConfigured));
       if (leadsData.integrationStatus) {
@@ -171,6 +182,10 @@ export default function AdminDashboardPage() {
       }
       setLeads(Array.isArray(leadsData.leads) ? leadsData.leads : []);
       setLeadNotes(Array.isArray(leadsData.notes) ? leadsData.notes : []);
+      setCrmReady(Boolean(crmData.crmReady));
+      setCrmClients(Array.isArray(crmData.clients) ? crmData.clients : []);
+      setCrmOpportunities(Array.isArray(crmData.opportunities) ? crmData.opportunities : []);
+      setCrmActivities(Array.isArray(crmData.activities) ? crmData.activities : []);
       setBlogPosts(Array.isArray(contentData.blogPosts) ? contentData.blogPosts : []);
       setPortfolioProjects(
         Array.isArray(contentData.portfolioProjects) ? contentData.portfolioProjects : []
@@ -488,6 +503,7 @@ export default function AdminDashboardPage() {
         <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
           {[
             { id: 'leads', label: 'Leads & Inquiries', icon: Inbox },
+            { id: 'crm', label: 'CRM Comercial', icon: Briefcase },
             { id: 'portfolio', label: 'Portfolio Projects', icon: FolderKanban },
             { id: 'references', label: 'Design References', icon: LayoutGrid },
             { id: 'blog', label: 'Blog Articles', icon: FileText },
@@ -1105,6 +1121,20 @@ export default function AdminDashboardPage() {
               )}
             </div>
           </div>
+        )}
+
+        {/* Tab: CRM Comercial */}
+        {activeTab === 'crm' && (
+          <CrmComercialModule
+            supabaseConfigured={supabaseConfigured}
+            crmReady={crmReady}
+            clients={crmClients}
+            opportunities={crmOpportunities}
+            activities={crmActivities}
+            leads={leads}
+            onRefresh={loadData}
+            onFeedback={setFeedbackMsg}
+          />
         )}
       </div>
     </div>
