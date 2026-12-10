@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getDictionary, isValidLocale } from '@/lib/i18n';
 import { buildLocalizedMetadata } from '@/lib/seo';
+import { DemoMarqueeShowcase } from '@/components/agency/DemoMarqueeShowcase';
 import { PortfolioGrid } from '@/components/agency/PortfolioGrid';
 import { ContactForm } from '@/components/agency/ContactForm';
 
@@ -33,6 +34,7 @@ export default async function PortfolioPage({
 
   return (
     <>
+      <DemoMarqueeShowcase dict={dict} />
       <PortfolioGrid dict={dict} />
       <ContactForm dict={dict} />
     </>

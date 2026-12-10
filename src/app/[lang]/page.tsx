@@ -5,6 +5,7 @@ import { getDictionary, isValidLocale } from '@/lib/i18n';
 import { buildLocalizedMetadata, buildOrganizationJsonLd } from '@/lib/seo';
 import { Hero } from '@/components/agency/Hero';
 import { ServiceCards } from '@/components/agency/ServiceCards';
+import { DemoMarqueeShowcase } from '@/components/agency/DemoMarqueeShowcase';
 import { IndustrySolutions } from '@/components/agency/IndustrySolutions';
 import { PortfolioGrid } from '@/components/agency/PortfolioGrid';
 import { ProcessTimeline } from '@/components/agency/ProcessTimeline';
@@ -43,6 +44,7 @@ export default async function LocalizedHomePage({
       />
       <Hero dict={dict} />
       <ServiceCards dict={dict} />
+      <DemoMarqueeShowcase dict={dict} />
       <IndustrySolutions dict={dict} />
       <PortfolioGrid dict={dict} />
       <ProcessTimeline dict={dict} />

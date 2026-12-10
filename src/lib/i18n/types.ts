@@ -268,4 +268,20 @@ export interface Dictionary {
     backToPortfolio: string;
     requestSimilar: string;
   };
+  demosShowcase: {
+    eyebrow: string;
+    titlePrefix: string;
+    titleHighlight: string;
+    viewAllLabel: string;
+    badgeLabel: string;
+    cards: {
+      id: string;
+      industry: string;
+      headline: string;
+      subline: string;
+      cta: string;
+      theme: 'dark' | 'light' | 'blue' | 'emerald' | 'amber' | 'slate';
+      href: string;
+    }[];
+  };
 }
