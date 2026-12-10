@@ -200,6 +200,19 @@ export const ProjectConfigurator: React.FC<ProjectConfiguratorProps> = ({
           language: dict.locale,
           website_url: honeypot,
           startedAt: startedAtRef.current,
+          requestSource: 'configurator',
+          referenceSlug: selectedRef?.slug || undefined,
+          referenceName: selectedRef?.name || undefined,
+          configuratorData: {
+            industry,
+            companyStage,
+            visualStyle: activeVisualStyle.title,
+            selectedFeatures,
+            paletteName: activePalette.name,
+            customPrimaryColor,
+            targetLanguages: selectedLanguage,
+            modifications: modifications.trim(),
+          },
         }),
       });
 

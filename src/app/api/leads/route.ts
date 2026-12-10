@@ -51,6 +51,15 @@ export async function POST(request: Request) {
   const estimatedBudget = String(body.estimatedBudget || '').trim();
   const contactMethod = String(body.contactMethod || '').trim();
   const language = body.language === 'es' ? 'es' : 'en';
+  const requestSource = body.requestSource === 'configurator' ? 'configurator' : 'contact_form';
+  const referenceSlug =
+    typeof body.referenceSlug === 'string' ? body.referenceSlug.trim().slice(0, 120) : '';
+  const referenceName =
+    typeof body.referenceName === 'string' ? body.referenceName.trim().slice(0, 160) : '';
+  const configuratorData =
+    body.configuratorData && typeof body.configuratorData === 'object'
+      ? body.configuratorData
+      : null;
 
   if (
     !fullName ||
@@ -80,36 +89,119 @@ export async function POST(request: Request) {
   const missingIntegrations: string[] = [];
   let savedToSupabase = false;
   let emailSent = false;
+  let clientId: string | null = null;
+  let referenceId: string | null = null;
 
-  // 1. Persist to Supabase PostgreSQL if configured
+  // 1. Persist to Supabase PostgreSQL if configured (with contact deduplication & reference link)
   if (statusInfo.hasSupabase) {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
     const supabaseKey =
       process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+    const hasServiceRole = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+
+    const baseHeaders = {
+      'Content-Type': 'application/json',
+      apikey: supabaseKey,
+      Authorization: `Bearer ${supabaseKey}`,
+    };
 
     try {
-      const sbRes = await fetch(`${supabaseUrl}/rest/v1/leads`, {
+      // 1a. Deduplicate client by normalized email (when service role key is available)
+      if (hasServiceRole) {
+        const emailNormalized = email.toLowerCase();
+        const clientRes = await fetch(
+          `${supabaseUrl}/rest/v1/clients?on_conflict=email_normalized`,
+          {
+            method: 'POST',
+            headers: {
+              ...baseHeaders,
+              Prefer: 'resolution=merge-duplicates,return=representation',
+            },
+            body: JSON.stringify({
+              email,
+              email_normalized: emailNormalized,
+              full_name: fullName,
+              business_name: businessName,
+              country,
+              phone,
+              preferred_language: language,
+              updated_at: new Date().toISOString(),
+            }),
+          }
+        );
+
+        if (clientRes.ok) {
+          const clientRows = (await clientRes.json()) as { id?: string }[];
+          clientId = clientRows?.[0]?.id || null;
+        }
+      }
+
+      // 1b. Resolve design reference UUID if referenceSlug was provided
+      if (referenceSlug) {
+        const refRes = await fetch(
+          `${supabaseUrl}/rest/v1/design_references?slug=eq.${encodeURIComponent(
+            referenceSlug
+          )}&select=id&limit=1`,
+          {
+            headers: baseHeaders,
+            cache: 'no-store',
+          }
+        );
+        if (refRes.ok) {
+          const refRows = (await refRes.json()) as { id?: string }[];
+          referenceId = refRows?.[0]?.id || null;
+        }
+      }
+
+      const baseLeadPayload = {
+        full_name: fullName,
+        business_name: businessName,
+        email,
+        country,
+        phone,
+        service,
+        project_description: projectDescription,
+        estimated_budget: estimatedBudget,
+        contact_method: contactMethod,
+        language,
+        status: 'New',
+      };
+
+      const extendedLeadPayload = {
+        ...baseLeadPayload,
+        ...(clientId ? { client_id: clientId } : {}),
+        ...(referenceId ? { reference_id: referenceId } : {}),
+        ...(referenceSlug ? { reference_slug: referenceSlug } : {}),
+        ...(referenceName ? { reference_name: referenceName } : {}),
+        request_source: requestSource,
+        ...(configuratorData ? { configurator_data: configuratorData } : {}),
+      };
+
+      let sbRes = await fetch(`${supabaseUrl}/rest/v1/leads`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
+          ...baseHeaders,
           Prefer: 'return=minimal',
         },
-        body: JSON.stringify({
-          full_name: fullName,
-          business_name: businessName,
-          email,
-          country,
-          phone,
-          service,
-          project_description: projectDescription,
-          estimated_budget: estimatedBudget,
-          contact_method: contactMethod,
-          language,
-          status: 'New',
-        }),
+        body: JSON.stringify(extendedLeadPayload),
       });
+
+      // Fallback cleanly to base leads schema if Migration 003 hasn't been executed yet
+      if (!sbRes.ok) {
+        sbRes = await fetch(`${supabaseUrl}/rest/v1/leads`, {
+          method: 'POST',
+          headers: {
+            ...baseHeaders,
+            Prefer: 'return=minimal',
+          },
+          body: JSON.stringify(baseLeadPayload),
+        });
+        if (sbRes.ok) {
+          missingIntegrations.push(
+            'Run supabase/migrations/003_requests_and_clients.sql to enable client deduplication & reference linking'
+          );
+        }
+      }
 
       if (sbRes.ok) {
         savedToSupabase = true;
@@ -151,6 +243,9 @@ export async function POST(request: Request) {
             <p><strong>Country:</strong> ${escapeHtml(country)}</p>
             <p><strong>Phone / WhatsApp:</strong> ${escapeHtml(phone)}</p>
             <p><strong>Service:</strong> ${escapeHtml(service)}</p>
+            <p><strong>Source:</strong> ${escapeHtml(requestSource)}${
+              referenceName ? ` (${escapeHtml(referenceName)})` : ''
+            }</p>
             <p><strong>Budget:</strong> ${escapeHtml(estimatedBudget)}</p>
             <p><strong>Preferred Contact:</strong> ${escapeHtml(contactMethod)}</p>
             <hr />
@@ -179,6 +274,8 @@ export async function POST(request: Request) {
       ok: true,
       savedToSupabase,
       emailSent,
+      clientId,
+      referenceId,
       missingIntegrations,
     },
     { status: 201 }

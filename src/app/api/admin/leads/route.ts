@@ -28,13 +28,25 @@ export async function GET() {
   }
 
   try {
-    const res = await fetch(`${sb.url}/rest/v1/leads?select=*&order=created_at.desc`, {
-      headers: {
-        apikey: sb.serviceKey,
-        Authorization: `Bearer ${sb.serviceKey}`,
-      },
-      cache: 'no-store',
-    });
+    const headers = {
+      apikey: sb.serviceKey,
+      Authorization: `Bearer ${sb.serviceKey}`,
+    };
+
+    const [res, notesRes, clientsRes] = await Promise.all([
+      fetch(`${sb.url}/rest/v1/leads?select=*&order=created_at.desc`, {
+        headers,
+        cache: 'no-store',
+      }),
+      fetch(`${sb.url}/rest/v1/lead_notes?select=*&order=created_at.desc`, {
+        headers,
+        cache: 'no-store',
+      }),
+      fetch(`${sb.url}/rest/v1/clients?select=*&order=updated_at.desc`, {
+        headers,
+        cache: 'no-store',
+      }),
+    ]);
 
     if (!res.ok) {
       return NextResponse.json(
@@ -42,6 +54,8 @@ export async function GET() {
           supabaseConfigured: false,
           integrationStatus,
           leads: [],
+          notes: [],
+          clients: [],
           error: 'Could not fetch leads from Supabase. Verify schema.sql has been executed.',
         },
         { status: 200 }
@@ -49,10 +63,15 @@ export async function GET() {
     }
 
     const leads = await res.json();
+    const notes = notesRes.ok ? await notesRes.json() : [];
+    const clients = clientsRes.ok ? await clientsRes.json() : [];
+
     return NextResponse.json({
       supabaseConfigured: true,
       integrationStatus,
       leads,
+      notes,
+      clients,
     });
   } catch {
     return NextResponse.json(
@@ -107,4 +126,59 @@ export async function PATCH(request: Request) {
 
   const updated = await res.json();
   return NextResponse.json({ ok: true, lead: updated?.[0] || null });
+}
+
+export async function POST(request: Request) {
+  const authed = await isServerAdminAuthenticated();
+  if (!authed) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const sb = getSupabaseAdminCreds();
+  if (!sb.ready) {
+    return NextResponse.json(
+      { error: 'Supabase service role key is not configured' },
+      { status: 503 }
+    );
+  }
+
+  let body: { leadId?: string; note?: string };
+  try {
+    body = (await request.json()) as { leadId?: string; note?: string };
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
+  }
+
+  const leadId = String(body.leadId || '').trim();
+  const note = String(body.note || '').trim();
+  if (!leadId || !note) {
+    return NextResponse.json({ error: 'leadId and note are required' }, { status: 400 });
+  }
+
+  const author = process.env.ADMIN_USERNAME || 'admin';
+  const res = await fetch(`${sb.url}/rest/v1/lead_notes`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: sb.serviceKey,
+      Authorization: `Bearer ${sb.serviceKey}`,
+      Prefer: 'return=representation',
+    },
+    body: JSON.stringify({
+      lead_id: leadId,
+      author,
+      note,
+    }),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    return NextResponse.json(
+      { error: errText || 'Could not add internal note (verify migration 003)' },
+      { status: 400 }
+    );
+  }
+
+  const rows = await res.json();
+  return NextResponse.json({ ok: true, note: rows?.[0] || null }, { status: 201 });
 }

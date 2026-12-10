@@ -26,6 +26,14 @@ import {
 
 type LeadStatus = 'New' | 'Contacted' | 'In Progress' | 'Won' | 'Lost';
 
+interface LeadNoteRow {
+  id: string;
+  lead_id: string;
+  author: string;
+  note: string;
+  created_at: string;
+}
+
 interface LeadRow {
   id: string;
   full_name: string;
@@ -40,6 +48,20 @@ interface LeadRow {
   language: 'en' | 'es';
   status: LeadStatus;
   created_at: string;
+  client_id?: string | null;
+  reference_slug?: string | null;
+  reference_name?: string | null;
+  request_source?: string | null;
+  configurator_data?: {
+    industry?: string;
+    companyStage?: string;
+    visualStyle?: string;
+    selectedFeatures?: string[];
+    paletteName?: string;
+    customPrimaryColor?: string;
+    targetLanguages?: string;
+    modifications?: string;
+  } | null;
 }
 
 interface BlogRow {
@@ -81,9 +103,12 @@ export default function AdminDashboardPage() {
 
   // Leads state
   const [leads, setLeads] = useState<LeadRow[]>([]);
+  const [leadNotes, setLeadNotes] = useState<LeadNoteRow[]>([]);
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
+  const [sourceFilter, setSourceFilter] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLead, setSelectedLead] = useState<LeadRow | null>(null);
+  const [newNoteText, setNewNoteText] = useState('');
 
   // CMS state
   const [blogPosts, setBlogPosts] = useState<BlogRow[]>([]);
@@ -145,6 +170,7 @@ export default function AdminDashboardPage() {
         setIntegrationStatus(leadsData.integrationStatus);
       }
       setLeads(Array.isArray(leadsData.leads) ? leadsData.leads : []);
+      setLeadNotes(Array.isArray(leadsData.notes) ? leadsData.notes : []);
       setBlogPosts(Array.isArray(contentData.blogPosts) ? contentData.blogPosts : []);
       setPortfolioProjects(
         Array.isArray(contentData.portfolioProjects) ? contentData.portfolioProjects : []
@@ -183,6 +209,30 @@ export default function AdminDashboardPage() {
       if (selectedLead?.id === id) {
         setSelectedLead({ ...selectedLead, status });
       }
+    }
+  };
+
+  const handleAddLeadNote = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedLead || !newNoteText.trim()) return;
+    setFeedbackMsg(null);
+
+    const res = await fetch('/api/admin/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ leadId: selectedLead.id, note: newNoteText.trim() }),
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      if (data.note) {
+        setLeadNotes((prev) => [data.note as LeadNoteRow, ...prev]);
+      }
+      setNewNoteText('');
+      setFeedbackMsg('Internal note saved.');
+    } else {
+      const err = await res.json();
+      setFeedbackMsg(err.error || 'Could not save internal note.');
     }
   };
 
@@ -340,14 +390,24 @@ export default function AdminDashboardPage() {
 
   const filteredLeads = leads.filter((lead) => {
     const matchesStatus = statusFilter === 'ALL' || lead.status === statusFilter;
+    const leadSource = lead.request_source || 'contact_form';
+    const matchesSource = sourceFilter === 'ALL' || leadSource === sourceFilter;
     const q = searchQuery.toLowerCase();
     const matchesSearch =
       !q ||
       lead.full_name.toLowerCase().includes(q) ||
       lead.email.toLowerCase().includes(q) ||
-      lead.business_name.toLowerCase().includes(q);
-    return matchesStatus && matchesSearch;
+      lead.business_name.toLowerCase().includes(q) ||
+      (lead.reference_name || '').toLowerCase().includes(q);
+    return matchesStatus && matchesSource && matchesSearch;
   });
+
+  const getRequestsCountForLead = (lead: LeadRow) =>
+    leads.filter((l) => l.email.toLowerCase() === lead.email.toLowerCase()).length;
+
+  const selectedLeadNotes = selectedLead
+    ? leadNotes.filter((n) => n.lead_id === selectedLead.id)
+    : [];
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#101827]">
@@ -479,6 +539,15 @@ export default function AdminDashboardPage() {
                     </option>
                   ))}
                 </select>
+                <select
+                  value={sourceFilter}
+                  onChange={(e) => setSourceFilter(e.target.value)}
+                  className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm"
+                >
+                  <option value="ALL">All Sources</option>
+                  <option value="configurator">Project Configurator</option>
+                  <option value="contact_form">Contact Form</option>
+                </select>
               </div>
 
               <div className="rounded-2xl bg-white border border-slate-200 overflow-x-auto">
@@ -507,9 +576,24 @@ export default function AdminDashboardPage() {
                         >
                           <td className="py-3 px-4">
                             <span className="font-bold block">{lead.full_name}</span>
-                            <span className="text-xs text-slate-500">
+                            <span className="text-xs text-slate-500 block">
                               {lead.business_name} · {lead.email}
                             </span>
+                            <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                              <span className="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-semibold text-slate-600">
+                                {lead.request_source === 'configurator' ? 'Configurator' : 'Contact Form'}
+                              </span>
+                              {lead.reference_name && (
+                                <span className="px-1.5 py-0.5 rounded bg-blue-50 text-[10px] font-semibold text-[#2563EB]">
+                                  Ref: {lead.reference_name}
+                                </span>
+                              )}
+                              {getRequestsCountForLead(lead) > 1 && (
+                                <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-[10px] font-semibold text-emerald-700">
+                                  {getRequestsCountForLead(lead)} requests
+                                </span>
+                              )}
+                            </div>
                           </td>
                           <td className="py-3 px-4">{lead.service}</td>
                           <td className="py-3 px-4">{lead.estimated_budget}</td>
@@ -566,6 +650,76 @@ export default function AdminDashboardPage() {
                     <p className="text-slate-700 leading-relaxed whitespace-pre-wrap">
                       {selectedLead.project_description}
                     </p>
+                  </div>
+
+                  {selectedLead.reference_name && (
+                    <div className="pt-2 border-t border-slate-100">
+                      <span className="text-slate-400 block">Inspiration Reference</span>
+                      <span className="font-bold text-[#2563EB]">
+                        {selectedLead.reference_name}
+                      </span>
+                    </div>
+                  )}
+
+                  {selectedLead.configurator_data && (
+                    <div className="pt-2 border-t border-slate-100 space-y-1">
+                      <span className="text-slate-400 block">Configurator Specification</span>
+                      <div className="p-2.5 rounded-lg bg-[#F8FAFC] border border-slate-200 space-y-1">
+                        {selectedLead.configurator_data.visualStyle && (
+                          <div>Style: <strong>{selectedLead.configurator_data.visualStyle}</strong></div>
+                        )}
+                        {selectedLead.configurator_data.targetLanguages && (
+                          <div>Languages: <strong>{selectedLead.configurator_data.targetLanguages}</strong></div>
+                        )}
+                        {selectedLead.configurator_data.paletteName && (
+                          <div>
+                            Palette: <strong>{selectedLead.configurator_data.paletteName}</strong> ({selectedLead.configurator_data.customPrimaryColor})
+                          </div>
+                        )}
+                        {selectedLead.configurator_data.selectedFeatures && (
+                          <div>Features: {selectedLead.configurator_data.selectedFeatures.join(', ')}</div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Internal Commercial Notes */}
+                  <div className="pt-3 border-t border-slate-100 space-y-2.5">
+                    <span className="text-slate-400 block font-semibold">Internal Notes</span>
+                    <form onSubmit={handleAddLeadNote} className="space-y-2">
+                      <textarea
+                        rows={2}
+                        required
+                        value={newNoteText}
+                        onChange={(e) => setNewNoteText(e.target.value)}
+                        placeholder="Add private commercial note..."
+                        className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-[#2563EB]"
+                      />
+                      <button
+                        type="submit"
+                        className="px-3 py-1.5 rounded-lg bg-[#101827] hover:bg-[#2563EB] text-white text-xs font-semibold cursor-pointer"
+                      >
+                        Save Note
+                      </button>
+                    </form>
+                    <div className="space-y-1.5 max-h-40 overflow-y-auto">
+                      {selectedLeadNotes.length === 0 ? (
+                        <p className="text-[11px] text-slate-400">No internal notes yet.</p>
+                      ) : (
+                        selectedLeadNotes.map((n) => (
+                          <div
+                            key={n.id}
+                            className="p-2.5 rounded-lg bg-[#F8FAFC] border border-slate-200 text-[11px]"
+                          >
+                            <span className="font-bold text-[#101827]">{n.author}</span>{' '}
+                            <span className="text-slate-400">
+                              · {new Date(n.created_at).toLocaleDateString()}
+                            </span>
+                            <p className="text-slate-700 mt-0.5">{n.note}</p>
+                          </div>
+                        ))
+                      )}
+                    </div>
                   </div>
                 </div>
               ) : (
