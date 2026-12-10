@@ -236,8 +236,8 @@ export const ExploreDesignsGallery: React.FC<ExploreDesignsGalleryProps> = ({
                         <Link
                           href={`${buildLocaleUrl(
                             locale,
-                            '/contact'
-                          )}?service=${encodeURIComponent(categoryLabel)}&reference=${encodeURIComponent(
+                            '/project-configurator'
+                          )}?service=${encodeURIComponent(ref.category)}&reference=${encodeURIComponent(
                             ref.slug
                           )}`}
                           className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold transition-colors"

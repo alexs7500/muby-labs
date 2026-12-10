@@ -103,6 +103,8 @@ export interface Dictionary {
     portfolioDescription: string;
     exploreDesignsTitle: string;
     exploreDesignsDescription: string;
+    configuratorTitle: string;
+    configuratorDescription: string;
     aboutTitle: string;
     aboutDescription: string;
     blogTitle: string;
@@ -335,5 +337,64 @@ export interface Dictionary {
     wantSimilarLabel: string;
     designFeaturesLabel: string;
     viewFullGalleryLabel: string;
+  };
+  configurator: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    stepOfLabel: string;
+    nextLabel: string;
+    backLabel: string;
+    editLabel: string;
+    submitLabel: string;
+    submittingLabel: string;
+    noReferenceOptionTitle: string;
+    noReferenceOptionDesc: string;
+    steps: {
+      title: string;
+      subtitle: string;
+    }[];
+    labels: {
+      businessName: string;
+      businessNamePlaceholder: string;
+      industry: string;
+      country: string;
+      countryPlaceholder: string;
+      companyStage: string;
+      businessSummary: string;
+      businessSummaryPlaceholder: string;
+      visualStyle: string;
+      features: string;
+      palette: string;
+      customPrimaryColor: string;
+      languages: string;
+      modifications: string;
+      modificationsPlaceholder: string;
+      budget: string;
+      fullName: string;
+      fullNamePlaceholder: string;
+      email: string;
+      emailPlaceholder: string;
+      phone: string;
+      phonePlaceholder: string;
+      contactMethod: string;
+      selectedReference: string;
+    };
+    companyStages: string[];
+    visualStyles: { id: string; title: string; desc: string }[];
+    featureOptions: string[];
+    palettes: { id: string; name: string; primary: string; accent: string; bg: string }[];
+    languageOptions: string[];
+    budgetOptions: string[];
+    contactMethods: string[];
+    errors: {
+      businessRequired: string;
+      contactRequired: string;
+      invalidEmail: string;
+      minModifications: string;
+    };
+    successTitle: string;
+    successMessage: string;
+    startAnotherLabel: string;
   };
 }
