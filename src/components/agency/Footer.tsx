@@ -125,8 +125,11 @@ export const Footer: React.FC<FooterProps> = ({
                   rel={whatsappNumber ? 'noopener noreferrer' : undefined}
                   className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>{dict.footer.links.whatsapp}</span>
+                  <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>
+                    {dict.footer.links.whatsapp}
+                    {whatsappNumber ? ' (+51 921 751 075)' : ''}
+                  </span>
                 </a>
               </li>
               <li>

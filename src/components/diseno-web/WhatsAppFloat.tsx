@@ -11,7 +11,7 @@ interface WhatsAppFloatProps {
 }
 
 export const WhatsAppFloat: React.FC<WhatsAppFloatProps> = ({
-  phoneNumber = '51946249008',
+  phoneNumber = '51921751075',
   defaultMessage = 'Hola Muby Labs, deseo cotizar una página web para mi negocio.',
   tiktokUrl = 'https://www.tiktok.com/@mubylabs',
   instagramUrl = 'https://www.instagram.com/mubylabs',
@@ -97,7 +97,7 @@ export const WhatsAppFloat: React.FC<WhatsAppFloatProps> = ({
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Contactar por WhatsApp al 946 249 008"
+        aria-label="Contactar por WhatsApp al 921 751 075"
         className="group relative flex items-center justify-center w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#25d366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.45)] hover:bg-[#20ba5a] hover:scale-110 active:scale-95 transition-all duration-300 animate-pulso-wa cursor-pointer"
       >
         {/* Solo Logo SVG de WhatsApp */}
@@ -120,7 +120,7 @@ export const WhatsAppFloat: React.FC<WhatsAppFloatProps> = ({
 
         {/* Tooltip Hover en Desktop */}
         <span className="hidden sm:block absolute right-full mr-3 px-3 py-1.5 rounded-lg bg-[#1b004e] text-white text-xs font-bold tracking-wide whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-200 shadow-xl border border-white/10">
-          WhatsApp: 946 249 008
+          WhatsApp: 921 751 075
         </span>
       </a>
     </aside>

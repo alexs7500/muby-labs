@@ -92,7 +92,7 @@ export const DisenoWebHero: React.FC = () => {
 
           {/* Botón Secundario WhatsApp */}
           <a
-            href="https://wa.me/51946249008?text=Hola%20Muby%20Labs,%20deseo%20cotizar%20una%20p%C3%A1gina%20web%20o%20sistema%20a%20medida."
+            href="https://wa.me/51921751075?text=Hola%20Muby%20Labs,%20deseo%20cotizar%20una%20p%C3%A1gina%20web%20o%20sistema%20a%20medida."
             target="_blank"
             rel="noopener noreferrer"
             id="hero-btn-whatsapp"

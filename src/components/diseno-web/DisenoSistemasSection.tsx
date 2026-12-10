@@ -277,7 +277,7 @@ export const DisenoSistemasSection: React.FC = () => {
                     </button>
 
                     <a
-                      href={`https://wa.me/51946249008?text=${encodeURIComponent(
+                      href={`https://wa.me/51921751075?text=${encodeURIComponent(
                         `Hola Muby Labs, deseo cotizar el ${system.title} para mi negocio.`
                       )}`}
                       target="_blank"
@@ -310,7 +310,7 @@ export const DisenoSistemasSection: React.FC = () => {
           </div>
 
           <a
-            href="https://wa.me/51946249008?text=Hola%20Muby%20Labs,%20deseo%20solicitar%20asesor%C3%ADa%20para%20un%20sistema%20a%20medida%20de%20mi%20negocio."
+            href="https://wa.me/51921751075?text=Hola%20Muby%20Labs,%20deseo%20solicitar%20asesor%C3%ADa%20para%20un%20sistema%20a%20medida%20de%20mi%20negocio."
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto px-7 py-4 rounded-xl font-black text-[#1b004e] text-sm bg-[#ffd30a] hover:bg-[#ffe14d] shadow-lg shadow-amber-400/25 transition-all flex items-center justify-center gap-2 uppercase tracking-wide hover:scale-105 active:scale-95 cursor-pointer shrink-0"
@@ -420,7 +420,7 @@ export const DisenoSistemasSection: React.FC = () => {
             {/* Botón de Cotización Directa */}
             <div className="pt-4 border-t border-white/15 flex flex-col sm:flex-row items-center gap-3">
               <a
-                href={`https://wa.me/51946249008?text=${encodeURIComponent(
+                href={`https://wa.me/51921751075?text=${encodeURIComponent(
                   `¡Hola Muby Labs! Deseo cotizar el "${selectedSystem.title}" para mi empresa.`
                 )}`}
                 target="_blank"
@@ -428,7 +428,7 @@ export const DisenoSistemasSection: React.FC = () => {
                 className="w-full sm:flex-1 py-3.5 px-6 rounded-xl font-bold text-white bg-[#25d366] hover:bg-[#20ba5a] shadow-lg shadow-emerald-950/40 transition-all flex items-center justify-center gap-2 text-sm"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
-                <span>Cotizar este Sistema por WhatsApp (946 249 008)</span>
+                <span>Cotizar este Sistema por WhatsApp (921 751 075)</span>
               </a>
 
               <button

@@ -8,7 +8,8 @@ export const SITE_URL =
 
 export const PUBLIC_CONFIG = {
   siteName: 'MUBY LABS',
-  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, ''),
+  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '51921751075').replace(/\D/g, ''),
+  whatsappDisplay: process.env.NEXT_PUBLIC_WHATSAPP_DISPLAY || '+51 921 751 075',
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'contact@mubylabs.com',
   linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://www.linkedin.com/company/mubylabs',
 } as const;
@@ -21,9 +22,7 @@ export function getServerIntegrationStatus() {
   const hasResend = Boolean(
     process.env.RESEND_API_KEY && process.env.CONTACT_NOTIFICATION_EMAIL
   );
-  const hasWhatsApp = Boolean(
-    (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, '')
-  );
+  const hasWhatsApp = Boolean(PUBLIC_CONFIG.whatsappNumber);
   const hasAdminAuth = Boolean(
     process.env.ADMIN_USERNAME &&
       process.env.ADMIN_PASSWORD &&

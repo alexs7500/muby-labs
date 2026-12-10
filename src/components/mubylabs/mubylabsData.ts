@@ -1,5 +1,5 @@
-export const MUBY_WHATSAPP_NUMBER = '51946249008';
-export const MUBY_WHATSAPP_DISPLAY = '+51 946 249 008';
+export const MUBY_WHATSAPP_NUMBER = '51921751075';
+export const MUBY_WHATSAPP_DISPLAY = '+51 921 751 075';
 export const MUBY_EMAIL = 'informes@mubylabs.com';
 export const MUBY_SCHEDULE = 'Lun a Vie · 9:00 a 18:00';
 
@@ -79,7 +79,7 @@ export const PLANS_LIST = [
       'Diseño 100% personalizado y responsive',
       'Dominio .com + Hosting Cloud incluido',
       'Certificado SSL & Seguridad Antihack',
-      'Botón flotante WhatsApp (946249008)',
+      'Botón flotante WhatsApp (921751075)',
       'Indexación rápida en Google',
     ],
   },

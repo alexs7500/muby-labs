@@ -192,7 +192,7 @@ export const DisenoWebPlans: React.FC<DisenoWebPlansProps> = ({ onSelectPlan }) 
                     </button>
 
                     <a
-                      href={`https://wa.me/51946249008?text=${encodeURIComponent(
+                      href={`https://wa.me/51921751075?text=${encodeURIComponent(
                         `Hola Muby Labs, deseo solicitar el plan ${plan.name} para mi empresa.`
                       )}`}
                       target="_blank"

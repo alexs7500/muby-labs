@@ -24,7 +24,7 @@ export const DisenoWebMidCta: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
             <a
-              href="https://wa.me/51946249008?text=Hola%20Muby%20Labs,%20requiero%20asesor%C3%ADa%20para%20mi%20p%C3%A1gina%20web."
+              href="https://wa.me/51921751075?text=Hola%20Muby%20Labs,%20requiero%20asesor%C3%ADa%20para%20mi%20p%C3%A1gina%20web."
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3.5 rounded-md font-bold text-white bg-[#25d366] hover:bg-[#20ba5a] shadow-lg shadow-emerald-950/40 hover:scale-105 transition-all flex items-center justify-center gap-2 text-sm"

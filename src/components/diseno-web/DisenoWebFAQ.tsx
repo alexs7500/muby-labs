@@ -109,7 +109,7 @@ export const DisenoWebFAQ: React.FC = () => {
             </p>
           </div>
           <a
-            href="https://wa.me/51946249008?text=Hola%20Muby%20Labs,%20tengo%20una%20consulta%20adicional."
+            href="https://wa.me/51921751075?text=Hola%20Muby%20Labs,%20tengo%20una%20consulta%20adicional."
             target="_blank"
             rel="noopener noreferrer"
             className="px-5 py-2.5 rounded-lg bg-[#25d366] hover:bg-[#20ba5a] text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 shrink-0"

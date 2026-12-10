@@ -6,9 +6,11 @@ import {
   ShieldCheck,
   CheckCircle2,
   AlertCircle,
-  Loader2
+  Loader2,
+  MessageCircle
 } from 'lucide-react';
 import { Dictionary } from '@/lib/i18n/types';
+import { PUBLIC_CONFIG } from '@/lib/config';
 
 interface ContactFormProps {
   dict: Dictionary;
@@ -342,23 +344,39 @@ export const ContactForm: React.FC<ContactFormProps> = ({ dict, initialService }
                   <span>{dict.contact.securityNote}</span>
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>{dict.contact.submittingLabel}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>{dict.contact.submitLabel}</span>
-                    </>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  {PUBLIC_CONFIG.whatsappNumber && (
+                    <a
+                      href={`https://wa.me/${PUBLIC_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+                        dict.whatsapp.defaultMessage
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-all"
+                    >
+                      <MessageCircle className="w-4 h-4 fill-current" />
+                      <span>WhatsApp (+51 921 751 075)</span>
+                    </a>
                   )}
-                </button>
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>{dict.contact.submittingLabel}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" />
+                        <span>{dict.contact.submitLabel}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </form>
           )}

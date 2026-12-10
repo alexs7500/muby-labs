@@ -131,12 +131,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div>
                     <div className="text-xs text-slate-400 font-mono">WhatsApp & Soporte Comercial</div>
                     <a
-                      href="https://wa.me/51946249008"
+                      href="https://wa.me/51921751075"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-base font-semibold text-white hover:text-emerald-400 transition-colors"
                     >
-                      +51 946 249 008
+                      +51 921 751 075
                     </a>
                     <div className="text-xs text-slate-400">Atención técnica inmediata de Lunes a Sábado</div>
                   </div>

@@ -59,7 +59,7 @@ export default function DisenoWebPage() {
     url: 'https://mubylabs.com/servicios/diseno-web',
     description:
       'Diseñamos páginas web rápidas, modernas y optimizadas para Google en Lima, Perú. Más de 1800 sitios entregados en 10 años. Planes desde Landing Page hasta Tienda Virtual con hosting, dominio y SSL incluidos.',
-    telephone: '+51946249008',
+    telephone: '+51921751075',
     email: 'ventas@mubylabs.com',
     address: {
       '@type': 'PostalAddress',
