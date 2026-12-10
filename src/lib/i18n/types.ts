@@ -277,10 +277,12 @@ export interface Dictionary {
     cards: {
       id: string;
       industry: string;
+      brandMock: string;
       headline: string;
       subline: string;
       cta: string;
-      theme: 'dark' | 'light' | 'blue' | 'emerald' | 'amber' | 'slate';
+      imageUrl: string;
+      layoutVariant: 'hero-dark' | 'split-white' | 'teal-left' | 'card-light' | 'navy-overlay';
       href: string;
     }[];
   };
