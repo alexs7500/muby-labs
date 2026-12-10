@@ -17,11 +17,13 @@ import {
   ExternalLink,
   LayoutGrid,
   Briefcase,
-  FileSpreadsheet
+  FileSpreadsheet,
+  BarChart3
 } from 'lucide-react';
 import { MubyLogo } from '@/components/brand/MubyLogo';
 import { CrmComercialModule } from '@/components/admin/CrmComercialModule';
 import { QuotesAndSalesModule } from '@/components/admin/QuotesAndSalesModule';
+import { DashboardReportsModule } from '@/components/admin/DashboardReportsModule';
 import { CrmActivityRow, CrmClientRow, CrmOpportunityRow } from '@/lib/crm';
 import { CrmQuoteRow, CrmSaleRow } from '@/lib/quotesSales';
 import {
@@ -98,7 +100,7 @@ const LEAD_STATUSES: LeadStatus[] = ['New', 'Contacted', 'In Progress', 'Won', '
 export default function AdminDashboardPage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<
-    'leads' | 'crm' | 'quotes_sales' | 'portfolio' | 'references' | 'blog' | 'settings'
+    'leads' | 'crm' | 'quotes_sales' | 'reports' | 'portfolio' | 'references' | 'blog' | 'settings'
   >('leads');
   const [loading, setLoading] = useState(true);
   const [supabaseConfigured, setSupabaseConfigured] = useState(false);
@@ -521,6 +523,7 @@ export default function AdminDashboardPage() {
             { id: 'leads', label: 'Leads & Inquiries', icon: Inbox },
             { id: 'crm', label: 'CRM Comercial', icon: Briefcase },
             { id: 'quotes_sales', label: 'Cotizaciones y Ventas', icon: FileSpreadsheet },
+            { id: 'reports', label: 'Dashboard y Reportes', icon: BarChart3 },
             { id: 'portfolio', label: 'Portfolio Projects', icon: FolderKanban },
             { id: 'references', label: 'Design References', icon: LayoutGrid },
             { id: 'blog', label: 'Blog Articles', icon: FileText },
@@ -1165,6 +1168,18 @@ export default function AdminDashboardPage() {
             sales={crmSales}
             onRefresh={loadData}
             onFeedback={setFeedbackMsg}
+          />
+        )}
+
+        {/* Tab: Dashboard y Reportes */}
+        {activeTab === 'reports' && (
+          <DashboardReportsModule
+            supabaseConfigured={supabaseConfigured}
+            leads={leads}
+            clients={crmClients}
+            opportunities={crmOpportunities}
+            quotes={crmQuotes}
+            sales={crmSales}
           />
         )}
       </div>
