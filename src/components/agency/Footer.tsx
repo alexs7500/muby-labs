@@ -72,6 +72,16 @@ export const Footer: React.FC<FooterProps> = ({
                 </Link>
               </li>
               <li>
+                <Link href={buildLocaleUrl(locale, '/explore-designs')} className="hover:text-white transition-colors">
+                  {dict.nav.exploreDesigns}
+                </Link>
+              </li>
+              <li>
+                <Link href={buildLocaleUrl(locale, '/project-configurator')} className="hover:text-white transition-colors">
+                  {locale === 'es' ? 'Configurador de Proyectos' : 'Project Configurator'}
+                </Link>
+              </li>
+              <li>
                 <Link href={buildLocaleUrl(locale, '/blog')} className="hover:text-white transition-colors">
                   {dict.footer.links.blog}
                 </Link>
