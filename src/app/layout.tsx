@@ -15,27 +15,28 @@ const geistMono = Geist_Mono({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#030712",
+  themeColor: "#0a0a0d",
 };
 
 export const metadata: Metadata = {
-  title: "Muby_labs | Desarrollo de Software a Medida & Transformación Digital",
-  description: "Impulsamos la transformación digital de tu negocio con páginas web de alto rendimiento, sistemas de control de inventario y puntos de venta (POS) escalables.",
+  title: "MubyLabs | Diseño Web, Sistemas a Medida & Lab Digital",
+  description: "Herramientas digitales, páginas web rápidas, sistemas a medida y ciberseguridad para tu negocio en Lima y todo el Perú. Cotiza directo por WhatsApp al +51 946 249 008.",
   keywords: [
+    "MubyLabs",
     "Muby_labs",
     "desarrollo de software a medida",
     "páginas web profesionales",
     "sistemas de inventario en tiempo real",
     "sistema de ventas POS",
-    "Next.js y Supabase",
+    "seguridad web SSL",
     "transformación digital empresas"
   ],
-  authors: [{ name: "Muby_labs Team" }],
+  authors: [{ name: "MubyLabs Team" }],
   openGraph: {
-    title: "Muby_labs | Software a Medida & Presencia Web",
-    description: "Digitalizamos y escalamos tu negocio con tecnología a medida: Sitios Web, Control de Inventario y Sistemas POS.",
+    title: "MubyLabs | Diseño Web, Sistemas a Medida & Lab Digital",
+    description: "Herramientas digitales que trabajan para tu negocio: Sitios Web, Sistemas a Medida, Diagnóstico Digital y SEO.",
     type: "website",
-    locale: "es_LA",
+    locale: "es_PE",
   },
 };
 
