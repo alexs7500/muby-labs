@@ -12,11 +12,15 @@ export interface ServiceCategory {
   serviceOptionValue: string;
 }
 
+export type PortfolioFilterKey = 'all' | 'web' | 'software' | 'ecommerce' | 'enterprise';
+
 export interface IndustryItem {
   id: string;
   title: string;
   summary: string;
+  imageUrl: string;
   examples: string[];
+  demoHref: string;
 }
 
 export interface PortfolioProject {
@@ -24,12 +28,29 @@ export interface PortfolioProject {
   code: string;
   slug: string;
   badge: string;
+  filterCategory: Exclude<PortfolioFilterKey, 'all'>;
   title: string;
   category: string;
   description: string;
+  imageUrl: string;
   highlights: string[];
   techStack: string[];
   demoHref: string;
+}
+
+export interface PricingPlan {
+  id: string;
+  code: string;
+  name: string;
+  subtitle: string;
+  priceKey: string;
+  defaultPriceLabel: string;
+  timelineKey: string;
+  defaultTimelineLabel: string;
+  highlighted?: boolean;
+  features: string[];
+  ctaLabel: string;
+  serviceOptionValue: string;
 }
 
 export interface ProcessStage {
@@ -110,7 +131,8 @@ export interface Dictionary {
   };
   hero: {
     eyebrow: string;
-    title: string;
+    titleLine1: string;
+    titleLine2: string;
     description: string;
     primaryCta: string;
     secondaryCta: string;
@@ -132,6 +154,8 @@ export interface Dictionary {
     title: string;
     subtitle: string;
     disclaimer: string;
+    viewDemoLabel: string;
+    requestSimilarLabel: string;
     items: IndustryItem[];
   };
   portfolio: {
@@ -139,10 +163,19 @@ export interface Dictionary {
     title: string;
     subtitle: string;
     notice: string;
+    filters: { key: PortfolioFilterKey; label: string }[];
     viewProjectLabel: string;
     exploreDemoLabel: string;
     requestSimilarLabel: string;
     projects: PortfolioProject[];
+  };
+  pricing: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    disclaimer: string;
+    timelinePrefix: string;
+    plans: PricingPlan[];
   };
   process: {
     eyebrow: string;
@@ -161,6 +194,8 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     description: string;
+    storyTitle: string;
+    storyText: string;
     missionTitle: string;
     missionText: string;
     visionTitle: string;

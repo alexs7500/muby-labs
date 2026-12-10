@@ -15,6 +15,8 @@ const STATIC_SUBPATHS = [
   { path: '/demos/inventory-system', priority: 0.75, freq: 'monthly' as const },
   { path: '/demos/ecommerce', priority: 0.75, freq: 'monthly' as const },
   { path: '/demos/crm', priority: 0.75, freq: 'monthly' as const },
+  { path: '/demos/corporate-website', priority: 0.75, freq: 'monthly' as const },
+  { path: '/demos/business-management', priority: 0.75, freq: 'monthly' as const },
   { path: '/privacy', priority: 0.3, freq: 'yearly' as const },
   { path: '/terms', priority: 0.3, freq: 'yearly' as const },
   { path: '/cookies', priority: 0.3, freq: 'yearly' as const },

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getDictionary, isValidLocale } from '@/lib/i18n';
 import { buildLocalizedMetadata, buildServiceJsonLd } from '@/lib/seo';
 import { ServiceCards } from '@/components/agency/ServiceCards';
+import { PricingCards } from '@/components/agency/PricingCards';
 import { ProcessTimeline } from '@/components/agency/ProcessTimeline';
 import { ContactForm } from '@/components/agency/ContactForm';
 
@@ -41,6 +42,7 @@ export default async function ServicesPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ServiceCards dict={dict} />
+      <PricingCards dict={dict} />
       <ProcessTimeline dict={dict} />
       <ContactForm dict={dict} />
     </>

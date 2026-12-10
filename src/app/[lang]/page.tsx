@@ -4,13 +4,14 @@ import { notFound } from 'next/navigation';
 import { getDictionary, isValidLocale } from '@/lib/i18n';
 import { buildLocalizedMetadata, buildOrganizationJsonLd } from '@/lib/seo';
 import { Hero } from '@/components/agency/Hero';
-import { ServiceCards } from '@/components/agency/ServiceCards';
+import { PortfolioGrid } from '@/components/agency/PortfolioGrid';
 import { DemoMarqueeShowcase } from '@/components/agency/DemoMarqueeShowcase';
 import { IndustrySolutions } from '@/components/agency/IndustrySolutions';
-import { PortfolioGrid } from '@/components/agency/PortfolioGrid';
+import { ServiceCards } from '@/components/agency/ServiceCards';
+import { PricingCards } from '@/components/agency/PricingCards';
 import { ProcessTimeline } from '@/components/agency/ProcessTimeline';
-import { TechnologyStack } from '@/components/agency/TechnologyStack';
 import { AboutSection } from '@/components/agency/AboutSection';
+import { TechnologyStack } from '@/components/agency/TechnologyStack';
 import { FAQAccordion } from '@/components/agency/FAQAccordion';
 import { ContactForm } from '@/components/agency/ContactForm';
 
@@ -43,13 +44,14 @@ export default async function LocalizedHomePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero dict={dict} />
-      <ServiceCards dict={dict} />
+      <PortfolioGrid dict={dict} />
       <DemoMarqueeShowcase dict={dict} />
       <IndustrySolutions dict={dict} />
-      <PortfolioGrid dict={dict} />
+      <ServiceCards dict={dict} />
+      <PricingCards dict={dict} />
       <ProcessTimeline dict={dict} />
-      <TechnologyStack dict={dict} />
       <AboutSection dict={dict} />
+      <TechnologyStack dict={dict} />
       <FAQAccordion dict={dict} />
       <ContactForm dict={dict} />
     </>

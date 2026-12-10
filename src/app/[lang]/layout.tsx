@@ -6,6 +6,7 @@ import { SUPPORTED_LOCALES } from '@/lib/i18n/types';
 import { Header } from '@/components/agency/Header';
 import { Footer } from '@/components/agency/Footer';
 import { WhatsAppButton } from '@/components/agency/WhatsAppButton';
+import { ScrollProgressBar } from '@/components/agency/MotionPrimitives';
 
 export function generateStaticParams() {
   return SUPPORTED_LOCALES.map((lang) => ({ lang }));
@@ -27,6 +28,7 @@ export default async function LocalizedLayout({
 
   return (
     <div lang={dict.htmlLang} className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#101827]">
+      <ScrollProgressBar />
       <Header dict={dict} />
       <main className="flex-1">{children}</main>
       <Footer
