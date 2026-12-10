@@ -1,0 +1,271 @@
+export type Locale = 'en' | 'es';
+
+export const SUPPORTED_LOCALES: Locale[] = ['en', 'es'];
+
+export interface ServiceCategory {
+  id: 'web' | 'software' | 'automation';
+  title: string;
+  tagline: string;
+  description: string;
+  features: string[];
+  ctaLabel: string;
+  serviceOptionValue: string;
+}
+
+export interface IndustryItem {
+  id: string;
+  title: string;
+  summary: string;
+  examples: string[];
+}
+
+export interface PortfolioProject {
+  id: string;
+  code: string;
+  slug: string;
+  badge: string;
+  title: string;
+  category: string;
+  description: string;
+  highlights: string[];
+  techStack: string[];
+  demoHref: string;
+}
+
+export interface ProcessStage {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface TechGroup {
+  category: string;
+  items: { name: string; role: string }[];
+}
+
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+export interface BlogArticle {
+  slug: string;
+  category:
+    | 'Web Development'
+    | 'Business Software'
+    | 'Digital Transformation'
+    | 'Business Automation'
+    | 'Technology Trends';
+  categoryLabel: string;
+  title: string;
+  description: string;
+  content: string[];
+  publishedAt: string;
+  readTime: string;
+  seoTitle: string;
+  metaDescription: string;
+  exampleBadge: string;
+}
+
+export interface Dictionary {
+  locale: Locale;
+  htmlLang: string;
+  meta: {
+    siteTitle: string;
+    homeTitle: string;
+    homeDescription: string;
+    servicesTitle: string;
+    servicesDescription: string;
+    solutionsTitle: string;
+    solutionsDescription: string;
+    portfolioTitle: string;
+    portfolioDescription: string;
+    aboutTitle: string;
+    aboutDescription: string;
+    blogTitle: string;
+    blogDescription: string;
+    contactTitle: string;
+    contactDescription: string;
+    privacyTitle: string;
+    termsTitle: string;
+    cookiesTitle: string;
+  };
+  brand: {
+    name: string;
+    slogan: string;
+    positioning: string;
+  };
+  nav: {
+    home: string;
+    services: string;
+    solutions: string;
+    portfolio: string;
+    about: string;
+    blog: string;
+    contact: string;
+    cta: string;
+    openMenu: string;
+    closeMenu: string;
+    languageLabel: string;
+  };
+  hero: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    primaryCta: string;
+    secondaryCta: string;
+    marketsLabel: string;
+    marketsList: string[];
+    visualHeader: string;
+    visualStatus: string;
+    visualMetrics: { label: string; value: string }[];
+    visualModules: { name: string; detail: string }[];
+  };
+  services: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    categories: ServiceCategory[];
+  };
+  industries: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    disclaimer: string;
+    items: IndustryItem[];
+  };
+  portfolio: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    notice: string;
+    viewProjectLabel: string;
+    exploreDemoLabel: string;
+    requestSimilarLabel: string;
+    projects: PortfolioProject[];
+  };
+  process: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    stages: ProcessStage[];
+  };
+  tech: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    disclaimer: string;
+    groups: TechGroup[];
+  };
+  about: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    missionTitle: string;
+    missionText: string;
+    visionTitle: string;
+    visionText: string;
+    valuesTitle: string;
+    values: { title: string; desc: string }[];
+    approachTitle: string;
+    approachText: string;
+  };
+  faq: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: FAQItem[];
+  };
+  contact: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    fields: {
+      fullName: string;
+      fullNamePlaceholder: string;
+      businessName: string;
+      businessNamePlaceholder: string;
+      email: string;
+      emailPlaceholder: string;
+      country: string;
+      countryPlaceholder: string;
+      phone: string;
+      phonePlaceholder: string;
+      service: string;
+      projectDescription: string;
+      projectDescriptionPlaceholder: string;
+      estimatedBudget: string;
+      contactMethod: string;
+    };
+    serviceOptions: string[];
+    budgetOptions: string[];
+    contactMethods: string[];
+    submitLabel: string;
+    submittingLabel: string;
+    successTitle: string;
+    successMessage: string;
+    configNotePrefix: string;
+    validationErrors: {
+      required: string;
+      email: string;
+      minDescription: string;
+    };
+    securityNote: string;
+  };
+  whatsapp: {
+    tooltip: string;
+    ariaLabel: string;
+    defaultMessage: string;
+    unconfiguredNotice: string;
+  };
+  blog: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    allCategories: string;
+    readArticle: string;
+    backToBlog: string;
+    publishedLabel: string;
+    exampleNotice: string;
+    articles: BlogArticle[];
+  };
+  footer: {
+    companyHeading: string;
+    servicesHeading: string;
+    contactHeading: string;
+    legalHeading: string;
+    links: {
+      about: string;
+      process: string;
+      portfolio: string;
+      blog: string;
+      webDev: string;
+      customSoftware: string;
+      automation: string;
+      email: string;
+      whatsapp: string;
+      linkedin: string;
+      contactForm: string;
+      privacy: string;
+      terms: string;
+      cookies: string;
+    };
+    rightsReserved: string;
+  };
+  legal: {
+    privacyTitle: string;
+    privacyIntro: string;
+    privacySections: { heading: string; body: string }[];
+    termsTitle: string;
+    termsIntro: string;
+    termsSections: { heading: string; body: string }[];
+    cookiesTitle: string;
+    cookiesIntro: string;
+    cookiesSections: { heading: string; body: string }[];
+  };
+  demos: {
+    bannerLabel: string;
+    backToPortfolio: string;
+    requestSimilar: string;
+  };
+}
