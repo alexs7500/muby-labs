@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-
-const ADMIN_COOKIE_NAME = 'muby_admin_session';
+import { ADMIN_COOKIE_NAME, verifyAdminSessionToken } from '@/lib/security/adminAuth';
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -14,11 +13,15 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(`/${targetLocale}`, request.url));
   }
 
-  // 2. Protect /admin routes (excluding /admin/login)
+  // 2. Protect /admin routes (excluding /admin/login) with full HMAC-SHA256 & expiry verification
   if (pathname.startsWith('/admin') && !pathname.startsWith('/admin/login')) {
     const sessionCookie = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
-    if (!sessionCookie || !sessionCookie.includes('.')) {
-      return NextResponse.redirect(new URL('/admin/login', request.url));
+    if (!verifyAdminSessionToken(sessionCookie)) {
+      const response = NextResponse.redirect(new URL('/admin/login', request.url));
+      if (sessionCookie) {
+        response.cookies.delete(ADMIN_COOKIE_NAME);
+      }
+      return response;
     }
   }
 

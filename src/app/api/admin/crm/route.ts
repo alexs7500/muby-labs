@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { isServerAdminAuthenticated } from '@/lib/security/adminAuth';
+import { isValidUuid } from '@/lib/security/validation';
 import {
   CLIENT_TYPES,
   CRM_ACTIVITY_TYPES,
@@ -355,8 +356,8 @@ export async function PATCH(request: Request) {
 
   const resource = String(body.resource || '');
   const id = String(body.id || '').trim();
-  if (!id) {
-    return NextResponse.json({ error: 'id is required' }, { status: 400 });
+  if (!isValidUuid(id)) {
+    return NextResponse.json({ error: 'Valid UUID id is required' }, { status: 400 });
   }
 
   if (resource === 'client') {
@@ -506,8 +507,8 @@ export async function DELETE(request: Request) {
   const resource = searchParams.get('resource') || '';
   const id = searchParams.get('id') || '';
 
-  if (!id || (resource !== 'opportunity' && resource !== 'activity')) {
-    return NextResponse.json({ error: 'Valid resource and id are required' }, { status: 400 });
+  if (!isValidUuid(id) || (resource !== 'opportunity' && resource !== 'activity')) {
+    return NextResponse.json({ error: 'Valid resource and UUID id are required' }, { status: 400 });
   }
 
   const table = resource === 'opportunity' ? 'crm_opportunities' : 'crm_activities';

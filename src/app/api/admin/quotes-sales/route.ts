@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { isServerAdminAuthenticated } from '@/lib/security/adminAuth';
+import { isValidUuid } from '@/lib/security/validation';
 import { CRM_CURRENCIES } from '@/lib/crm';
 import {
   computeQuoteTotals,
@@ -353,8 +354,8 @@ export async function PATCH(request: Request) {
 
   const resource = String(body.resource || '');
   const id = String(body.id || '').trim();
-  if (!id) {
-    return NextResponse.json({ error: 'id is required' }, { status: 400 });
+  if (!isValidUuid(id)) {
+    return NextResponse.json({ error: 'Valid UUID id is required' }, { status: 400 });
   }
 
   if (resource === 'quote') {
@@ -470,8 +471,8 @@ export async function DELETE(request: Request) {
   const resource = searchParams.get('resource') || '';
   const id = searchParams.get('id') || '';
 
-  if (!id || (resource !== 'quote' && resource !== 'sale')) {
-    return NextResponse.json({ error: 'Valid resource and id are required' }, { status: 400 });
+  if (!isValidUuid(id) || (resource !== 'quote' && resource !== 'sale')) {
+    return NextResponse.json({ error: 'Valid resource and UUID id are required' }, { status: 400 });
   }
 
   const table = resource === 'quote' ? 'crm_quotes' : 'crm_sales';

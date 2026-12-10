@@ -15,6 +15,19 @@ export function checkRateLimit(
 ): { allowed: boolean; remaining: number; retryAfterSeconds: number } {
   const now = Date.now();
   const windowStart = now - windowMs;
+
+  // Prevent unbounded memory growth under distributed flood attacks
+  if (store.size > 5000) {
+    for (const [k, record] of store.entries()) {
+      const fresh = record.timestamps.filter((t) => t > windowStart);
+      if (fresh.length === 0) {
+        store.delete(k);
+      } else {
+        store.set(k, { timestamps: fresh });
+      }
+    }
+  }
+
   const existing = store.get(key) || { timestamps: [] };
   const validTimestamps = existing.timestamps.filter((t) => t > windowStart);
 
