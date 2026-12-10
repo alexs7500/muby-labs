@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getDictionary, isValidLocale } from '@/lib/i18n';
 import { buildLocalizedMetadata, buildOrganizationJsonLd } from '@/lib/seo';
 import { Hero } from '@/components/agency/Hero';
+import { ExploreDesignsGallery } from '@/components/agency/ExploreDesignsGallery';
 import { PortfolioGrid } from '@/components/agency/PortfolioGrid';
 import { DemoMarqueeShowcase } from '@/components/agency/DemoMarqueeShowcase';
 import { IndustrySolutions } from '@/components/agency/IndustrySolutions';
@@ -44,6 +45,7 @@ export default async function LocalizedHomePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero dict={dict} />
+      <ExploreDesignsGallery dict={dict} limitPreview={6} />
       <PortfolioGrid dict={dict} />
       <DemoMarqueeShowcase dict={dict} />
       <IndustrySolutions dict={dict} />

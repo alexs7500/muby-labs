@@ -17,6 +17,9 @@ export const esDictionary: Dictionary = {
     portfolioTitle: 'Portafolio y Demostraciones Interactivas | MUBY LABS',
     portfolioDescription:
       'Explora proyectos conceptuales interactivos desarrollados por MUBY LABS: web para clínica dental, sistema de inventario, e-commerce y CRM empresarial.',
+    exploreDesignsTitle: 'Explora Diseños y Referencias Web por Rubro | MUBY LABS',
+    exploreDesignsDescription:
+      'Explora páginas web reales verificadas en 10 categorías empresariales como inspiración para tu próxima plataforma digital a medida.',
     aboutTitle: 'Nosotros | Tecnología que Transforma Negocios | MUBY LABS',
     aboutDescription:
       'Conoce la misión, visión, valores de ingeniería y enfoque tecnológico de MUBY LABS para empresas internacionales.',
@@ -40,6 +43,7 @@ export const esDictionary: Dictionary = {
     services: 'Servicios',
     solutions: 'Soluciones',
     portfolio: 'Portafolio',
+    exploreDesigns: 'Explora diseños',
     about: 'Nosotros',
     blog: 'Blog',
     contact: 'Contacto',
@@ -923,5 +927,19 @@ export const esDictionary: Dictionary = {
         href: '/es/demos/inventory-system',
       },
     ],
+  },
+  exploreDesigns: {
+    eyebrow: 'Galería de Referencias Verificadas',
+    title: 'Explora diseños',
+    subtitle:
+      'Explora sitios web reales verificados en 10 sectores empresariales para elegir estructura, enfoque visual y funcionalidades antes de crear tu proyecto.',
+    disclaimer:
+      'Los enlaces externos abren sitios reales verificados únicamente como referencia de diseño. Las vistas previas usan fotografía editorial autorizada; MUBY LABS desarrolla código e identidad originales.',
+    allCategories: 'Todas las categorías',
+    searchPlaceholder: 'Buscar referencia por nombre, país o característica...',
+    visitSiteLabel: 'Visitar sitio',
+    wantSimilarLabel: 'Quiero una web similar',
+    designFeaturesLabel: 'Características de diseño',
+    viewFullGalleryLabel: 'Ver galería completa',
   },
 };

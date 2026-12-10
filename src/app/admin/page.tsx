@@ -14,9 +14,15 @@ import {
   Trash2,
   AlertTriangle,
   CheckCircle2,
-  ExternalLink
+  ExternalLink,
+  LayoutGrid
 } from 'lucide-react';
 import { MubyLogo } from '@/components/brand/MubyLogo';
+import {
+  DESIGN_REFERENCE_CATEGORIES,
+  DesignReference,
+  DesignReferenceCategory,
+} from '@/lib/designReferences';
 
 type LeadStatus = 'New' | 'Contacted' | 'In Progress' | 'Won' | 'Lost';
 
@@ -63,7 +69,7 @@ const LEAD_STATUSES: LeadStatus[] = ['New', 'Contacted', 'In Progress', 'Won', '
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<'leads' | 'portfolio' | 'blog' | 'settings'>('leads');
+  const [activeTab, setActiveTab] = useState<'leads' | 'portfolio' | 'references' | 'blog' | 'settings'>('leads');
   const [loading, setLoading] = useState(true);
   const [supabaseConfigured, setSupabaseConfigured] = useState(false);
   const [integrationStatus, setIntegrationStatus] = useState({
@@ -82,7 +88,21 @@ export default function AdminDashboardPage() {
   // CMS state
   const [blogPosts, setBlogPosts] = useState<BlogRow[]>([]);
   const [portfolioProjects, setPortfolioProjects] = useState<PortfolioRow[]>([]);
+  const [designReferences, setDesignReferences] = useState<DesignReference[]>([]);
   const [siteSettings, setSiteSettings] = useState<SettingRow[]>([]);
+
+  // New Design Reference Form
+  const [refSlug, setRefSlug] = useState('');
+  const [refName, setRefName] = useState('');
+  const [refCategory, setRefCategory] = useState<DesignReferenceCategory>('Restaurantes');
+  const [refCountryEn, setRefCountryEn] = useState('');
+  const [refCountryEs, setRefCountryEs] = useState('');
+  const [refUrl, setRefUrl] = useState('');
+  const [refImage, setRefImage] = useState('');
+  const [refDescEn, setRefDescEn] = useState('');
+  const [refDescEs, setRefDescEs] = useState('');
+  const [refFeaturesEn, setRefFeaturesEn] = useState('');
+  const [refFeaturesEs, setRefFeaturesEs] = useState('');
 
   // New Blog Form
   const [blogTitle, setBlogTitle] = useState('');
@@ -128,6 +148,9 @@ export default function AdminDashboardPage() {
       setBlogPosts(Array.isArray(contentData.blogPosts) ? contentData.blogPosts : []);
       setPortfolioProjects(
         Array.isArray(contentData.portfolioProjects) ? contentData.portfolioProjects : []
+      );
+      setDesignReferences(
+        Array.isArray(contentData.designReferences) ? contentData.designReferences : []
       );
       setSiteSettings(Array.isArray(contentData.siteSettings) ? contentData.siteSettings : []);
     } finally {
@@ -255,7 +278,59 @@ export default function AdminDashboardPage() {
     }
   };
 
-  const handleDeleteContent = async (resource: 'blog' | 'portfolio', id: string) => {
+  const handleCreateReference = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFeedbackMsg(null);
+    const res = await fetch('/api/admin/content', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        resource: 'design_reference',
+        payload: {
+          slug: refSlug,
+          name: refName,
+          category: refCategory,
+          country_en: refCountryEn,
+          country_es: refCountryEs || refCountryEn,
+          original_url: refUrl,
+          preview_image: refImage,
+          description_en: refDescEn,
+          description_es: refDescEs,
+          design_features_en: refFeaturesEn
+            .split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean),
+          design_features_es: refFeaturesEs
+            .split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean),
+          published: true,
+        },
+      }),
+    });
+    if (res.ok) {
+      setRefSlug('');
+      setRefName('');
+      setRefCountryEn('');
+      setRefCountryEs('');
+      setRefUrl('');
+      setRefImage('');
+      setRefDescEn('');
+      setRefDescEs('');
+      setRefFeaturesEn('');
+      setRefFeaturesEs('');
+      setFeedbackMsg('Design reference saved.');
+      loadData();
+    } else {
+      const err = await res.json();
+      setFeedbackMsg(err.error || 'Could not save design reference.');
+    }
+  };
+
+  const handleDeleteContent = async (
+    resource: 'blog' | 'portfolio' | 'design_reference',
+    id: string
+  ) => {
     const res = await fetch(
       `/api/admin/content?resource=${resource}&id=${encodeURIComponent(id)}`,
       { method: 'DELETE' }
@@ -354,6 +429,7 @@ export default function AdminDashboardPage() {
           {[
             { id: 'leads', label: 'Leads & Inquiries', icon: Inbox },
             { id: 'portfolio', label: 'Portfolio Projects', icon: FolderKanban },
+            { id: 'references', label: 'Design References', icon: LayoutGrid },
             { id: 'blog', label: 'Blog Articles', icon: FileText },
             { id: 'settings', label: 'Bilingual Texts & Config', icon: Settings },
           ].map((tab) => {
@@ -669,6 +745,146 @@ export default function AdminDashboardPage() {
                     <button
                       type="button"
                       onClick={() => handleDeleteContent('blog', post.id)}
+                      className="text-slate-400 hover:text-red-600 cursor-pointer"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Tab: Design References ("Explora diseños") */}
+        {activeTab === 'references' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <form
+              onSubmit={handleCreateReference}
+              className="lg:col-span-5 rounded-2xl bg-white border border-slate-200 p-6 space-y-3"
+            >
+              <h2 className="text-base font-bold">Add Design Reference</h2>
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  required
+                  value={refSlug}
+                  onChange={(e) => setRefSlug(e.target.value)}
+                  placeholder="slug (e.g. studio-nova)"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                />
+                <select
+                  value={refCategory}
+                  onChange={(e) => setRefCategory(e.target.value as DesignReferenceCategory)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                >
+                  {DESIGN_REFERENCE_CATEGORIES.map((c) => (
+                    <option key={c.key} value={c.key}>
+                      {c.labelEs}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <input
+                required
+                value={refName}
+                onChange={(e) => setRefName(e.target.value)}
+                placeholder="Reference Brand Name"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+              />
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  required
+                  value={refCountryEn}
+                  onChange={(e) => setRefCountryEn(e.target.value)}
+                  placeholder="Country (EN)"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                />
+                <input
+                  required
+                  value={refCountryEs}
+                  onChange={(e) => setRefCountryEs(e.target.value)}
+                  placeholder="País (ES)"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                />
+              </div>
+              <input
+                required
+                type="url"
+                value={refUrl}
+                onChange={(e) => setRefUrl(e.target.value)}
+                placeholder="Verified Original URL (https://...)"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+              />
+              <input
+                required
+                type="url"
+                value={refImage}
+                onChange={(e) => setRefImage(e.target.value)}
+                placeholder="Authorized Preview Image URL (https://images.unsplash.com/...)"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+              />
+              <textarea
+                required
+                rows={2}
+                value={refDescEn}
+                onChange={(e) => setRefDescEn(e.target.value)}
+                placeholder="Description (EN)"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+              />
+              <textarea
+                required
+                rows={2}
+                value={refDescEs}
+                onChange={(e) => setRefDescEs(e.target.value)}
+                placeholder="Descripción (ES)"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+              />
+              <textarea
+                rows={2}
+                value={refFeaturesEn}
+                onChange={(e) => setRefFeaturesEn(e.target.value)}
+                placeholder="Design features EN (one per line)"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+              />
+              <textarea
+                rows={2}
+                value={refFeaturesEs}
+                onChange={(e) => setRefFeaturesEs(e.target.value)}
+                placeholder="Características de diseño ES (una por línea)"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-semibold cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Save Design Reference</span>
+              </button>
+            </form>
+
+            <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200 p-6 space-y-3">
+              <h2 className="text-base font-bold">Stored Design References (Supabase)</h2>
+              {designReferences.length === 0 ? (
+                <p className="text-xs text-slate-500">
+                  No custom design references stored in Supabase yet. Public gallery falls back to verified defaults until rows are added.
+                </p>
+              ) : (
+                designReferences.map((r) => (
+                  <div
+                    key={r.id}
+                    className="flex items-center justify-between p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs"
+                  >
+                    <div>
+                      <span className="font-bold block">
+                        {r.name} · <span className="text-[#2563EB]">{r.category}</span>
+                      </span>
+                      <span className="text-slate-500">
+                        {r.country_es} · {r.original_url}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteContent('design_reference', r.id)}
                       className="text-slate-400 hover:text-red-600 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />

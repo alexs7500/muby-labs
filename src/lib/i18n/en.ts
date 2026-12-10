@@ -17,6 +17,9 @@ export const enDictionary: Dictionary = {
     portfolioTitle: 'Interactive Demos & Concept Portfolio | MUBY LABS',
     portfolioDescription:
       'Explore functional concept projects built by MUBY LABS: Dental Clinic Website, Inventory Management System, E-commerce Platform, and CRM Business Platform.',
+    exploreDesignsTitle: 'Explore Verified Web Design References by Sector | MUBY LABS',
+    exploreDesignsDescription:
+      'Browse real international web references across 10 business categories to inspire your custom website or digital platform.',
     aboutTitle: 'About Us | Technology That Transforms Businesses | MUBY LABS',
     aboutDescription:
       'Learn about MUBY LABS mission, vision, engineering values, and modern software architecture approach for international businesses.',
@@ -40,6 +43,7 @@ export const enDictionary: Dictionary = {
     services: 'Services',
     solutions: 'Solutions',
     portfolio: 'Portfolio',
+    exploreDesigns: 'Explore Designs',
     about: 'About Us',
     blog: 'Blog',
     contact: 'Contact',
@@ -923,5 +927,19 @@ export const enDictionary: Dictionary = {
         href: '/en/demos/inventory-system',
       },
     ],
+  },
+  exploreDesigns: {
+    eyebrow: 'Verified Reference Gallery',
+    title: 'Explore Designs',
+    subtitle:
+      'Browse curated real websites across 10 industries to discover layouts, navigation patterns, and visual direction before building your custom website.',
+    disclaimer:
+      'External links open verified third-party business sites for design inspiration only. Preview visuals use authorized editorial imagery; MUBY LABS builds original custom code and brand assets.',
+    allCategories: 'All Categories',
+    searchPlaceholder: 'Search reference by name, country or feature...',
+    visitSiteLabel: 'Visit Site',
+    wantSimilarLabel: 'I Want a Similar Website',
+    designFeaturesLabel: 'Design Highlights',
+    viewFullGalleryLabel: 'View full gallery',
   },
 };

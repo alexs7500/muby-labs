@@ -101,6 +101,8 @@ export interface Dictionary {
     solutionsDescription: string;
     portfolioTitle: string;
     portfolioDescription: string;
+    exploreDesignsTitle: string;
+    exploreDesignsDescription: string;
     aboutTitle: string;
     aboutDescription: string;
     blogTitle: string;
@@ -121,6 +123,7 @@ export interface Dictionary {
     services: string;
     solutions: string;
     portfolio: string;
+    exploreDesigns: string;
     about: string;
     blog: string;
     contact: string;
@@ -320,5 +323,17 @@ export interface Dictionary {
       layoutVariant: 'hero-dark' | 'split-white' | 'teal-left' | 'card-light' | 'navy-overlay';
       href: string;
     }[];
+  };
+  exploreDesigns: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    disclaimer: string;
+    allCategories: string;
+    searchPlaceholder: string;
+    visitSiteLabel: string;
+    wantSimilarLabel: string;
+    designFeaturesLabel: string;
+    viewFullGalleryLabel: string;
   };
 }

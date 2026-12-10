@@ -20,6 +20,7 @@ export async function GET() {
       blogPosts: [],
       portfolioProjects: [],
       siteSettings: [],
+      designReferences: [],
     });
   }
 
@@ -29,10 +30,11 @@ export async function GET() {
   };
 
   try {
-    const [postsRes, projectsRes, settingsRes] = await Promise.all([
+    const [postsRes, projectsRes, settingsRes, refsRes] = await Promise.all([
       fetch(`${sb.url}/rest/v1/blog_posts?select=*&order=published_at.desc`, { headers, cache: 'no-store' }),
       fetch(`${sb.url}/rest/v1/portfolio_projects?select=*&order=sort_order.asc`, { headers, cache: 'no-store' }),
       fetch(`${sb.url}/rest/v1/site_settings?select=*`, { headers, cache: 'no-store' }),
+      fetch(`${sb.url}/rest/v1/design_references?select=*&order=sort_order.asc,created_at.desc`, { headers, cache: 'no-store' }),
     ]);
 
     return NextResponse.json({
@@ -40,6 +42,7 @@ export async function GET() {
       blogPosts: postsRes.ok ? await postsRes.json() : [],
       portfolioProjects: projectsRes.ok ? await projectsRes.json() : [],
       siteSettings: settingsRes.ok ? await settingsRes.json() : [],
+      designReferences: refsRes.ok ? await refsRes.json() : [],
     });
   } catch {
     return NextResponse.json({ error: 'Failed to fetch CMS content' }, { status: 500 });
@@ -61,7 +64,7 @@ export async function POST(request: Request) {
   }
 
   const body = (await request.json()) as {
-    resource?: 'blog' | 'portfolio' | 'setting';
+    resource?: 'blog' | 'portfolio' | 'setting' | 'design_reference';
     payload?: Record<string, unknown>;
   };
 
@@ -72,6 +75,8 @@ export async function POST(request: Request) {
       ? 'portfolio_projects'
       : body.resource === 'setting'
       ? 'site_settings'
+      : body.resource === 'design_reference'
+      ? 'design_references'
       : null;
 
   if (!table || !body.payload) {
@@ -118,6 +123,8 @@ export async function DELETE(request: Request) {
       ? 'blog_posts'
       : resource === 'portfolio'
       ? 'portfolio_projects'
+      : resource === 'design_reference'
+      ? 'design_references'
       : null;
 
   if (!table || !id) {

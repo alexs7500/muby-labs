@@ -7,6 +7,7 @@ const STATIC_SUBPATHS = [
   { path: '', priority: 1.0, freq: 'weekly' as const },
   { path: '/services', priority: 0.9, freq: 'weekly' as const },
   { path: '/solutions', priority: 0.9, freq: 'weekly' as const },
+  { path: '/explore-designs', priority: 0.9, freq: 'weekly' as const },
   { path: '/portfolio', priority: 0.9, freq: 'weekly' as const },
   { path: '/about', priority: 0.8, freq: 'monthly' as const },
   { path: '/blog', priority: 0.85, freq: 'weekly' as const },

@@ -33,6 +33,7 @@ export const Header: React.FC<HeaderProps> = ({ dict }) => {
     { label: dict.nav.home, href: buildLocaleUrl(locale) },
     { label: dict.nav.services, href: buildLocaleUrl(locale, '/services') },
     { label: dict.nav.solutions, href: buildLocaleUrl(locale, '/solutions') },
+    { label: dict.nav.exploreDesigns, href: buildLocaleUrl(locale, '/explore-designs') },
     { label: dict.nav.portfolio, href: buildLocaleUrl(locale, '/portfolio') },
     { label: dict.nav.about, href: buildLocaleUrl(locale, '/about') },
     { label: dict.nav.contact, href: buildLocaleUrl(locale, '/contact') },
